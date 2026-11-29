@@ -3,7 +3,7 @@
 
 [package]
 name = "grainlift-rust-hello-world"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.97"
 license = "Apache-2.0"
@@ -17,13 +17,13 @@ publish = false
 [dependencies]
 # Use the same arrow-adbc revision as grainlift-server so the ADBC types match.
 adbc_core = { git = "https://github.com/apache/arrow-adbc.git", rev = "c942d481c6e083040c68676e3dd454dad89503e9" }
-arrow-array = "60"
-arrow-schema = "60"
+arrow-array = "59"
+arrow-schema = "59"
 # CI builds the native ADBC driver from this same grainlift revision.
-grainlift-server = { git = "https://github.com/Query-farm/grainlift.git", rev = "357b426b0a4eb0790a18ae2c96f5df72cf50f768" }
+grainlift-server = { git = "https://github.com/Query-farm/grainlift.git", rev = "4446d1433d333a6a554eee3d37570b75996b85bc" }
 serde = { version = "1", features = ["derive"] }
 # StreamState (serializable producer state) comes from VGI-RPC.
-vgi-rpc = { version = "0.28.2", default-features = false, features = ["macros", "stream-codec"] }
+vgi-rpc = { version = "0.33.1", default-features = false, features = ["macros", "stream-codec"] }
 
 [dev-dependencies]
 adbc_driver_manager = { git = "https://github.com/apache/arrow-adbc.git", rev = "c942d481c6e083040c68676e3dd454dad89503e9" }
